@@ -1,95 +1,108 @@
-# AI Social Post Generator
+# AI Post Generator
 
-AI-powered frontend application that generates social media content using the Grok API.
+Generador de posts para redes sociales con IA. Describes una idea, eliges la plataforma (LinkedIn, X, Instagram o Facebook), el tono y la extensión, y obtienes un texto adaptado a esa red, con hashtags y control del límite de caracteres.
 
-This tool helps users create engaging social media posts, captions, and marketing content for platforms like Instagram, Facebook, LinkedIn, and X (Twitter) through a fast and modern interface.
+Es un proyecto de muestra open source: una app Next.js que llama a un modelo de lenguaje **desde el servidor**, valida entradas y salidas con Zod y presenta el resultado listo para publicar.
 
----
+<!-- Captura: agrega aquí una imagen en docs/screenshot.png -->
+<!-- ![Captura de AI Post Generator](docs/screenshot.png) -->
 
-## ✨ Features
+## Funcionalidades
 
-- 🤖 AI-generated social media posts
-- ✍️ Caption generation
-- 🧠 Smart content suggestions
-- 🏷️ Hashtag generation
-- 🎯 Tone customization
-- 📱 Responsive modern UI
-- ⚡ Fast generation workflow
-- 🔗 Grok API integration
-- 📋 Copy-to-clipboard support
+- **Cuatro plataformas** con reglas propias: gancho y párrafos cortos en LinkedIn, 280 caracteres en X, caption cercano en Instagram, tono conversacional en Facebook.
+- **Tono, extensión y público objetivo** configurables; emojis y hashtags opcionales.
+- **Vista previa** tipo publicación con medidor de caracteres según el límite de cada red.
+- **Copiar, descargar (.txt) y generar otra versión** con un clic; cada hashtag se copia por separado.
+- **Historial local** de los últimos 10 posts (`localStorage`), sincronizado entre pestañas.
+- **Modo claro y oscuro** sin parpadeo al cargar.
+- **API segura**: la key nunca llega al navegador, validación con Zod, salida JSON estructurada del modelo, timeout y límite de pedidos por IP.
 
----
+## Stack
 
-## 🛠️ Tech Stack
+| Capa | Tecnología |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Route Handlers) + React 19 |
+| UI | [Material UI 9](https://mui.com) + Emotion, variables CSS para los temas |
+| Formularios | React Hook Form + Zod (el mismo esquema valida en cliente y servidor) |
+| IA | [Groq](https://groq.com) con `llama-3.3-70b-versatile` (API compatible con OpenAI) |
+| Lenguaje | TypeScript estricto, ESLint |
 
-- React
-- TypeScript
-- TailwindCSS
-- Axios
-- Grok API
+## Cómo funciona
 
----
-
-## 🚀 Getting Started
-
-### Clone the repository
-
-```bash
-git clone https://github.com/maurolores92/ai-social-post-generator.git
+```
+Navegador                         Servidor (Next.js)                    Groq
+─────────                         ──────────────────                    ────
+GeneratorForm ── POST /api/generate-post ──▶ route.ts
+ (zod en cliente)                     ├─ límite de pedidos por IP
+                                      ├─ zod: valida el cuerpo
+                                      ├─ postPrompts: arma el prompt ──▶ chat/completions
+                                      │                                  (modo JSON)
+                                      └─ zod: valida la respuesta ◀──── { content, hashtags }
+PostPreview ◀── { id, content, hashtags, input, generatedAt }
 ```
 
-### Install dependencies
+## Empezar
+
+Requisitos: Node.js 20.9 o superior y una API key gratuita de Groq ([console.groq.com/keys](https://console.groq.com/keys)).
 
 ```bash
+git clone https://github.com/maurolores92/ai-post-generator.git
+cd ai-post-generator
 npm install
-```
-
----
-
-## ⚙️ Environment Variables
-
-Create a `.env` file in the root directory:
-
-```env
-VITE_GROK_API_KEY=your_grok_api_key
-```
-
----
-
-## ▶️ Run the development server
-
-```bash
+cp .env.example .env.local   # y completa GROQ_API_KEY
 npm run dev
 ```
 
----
+Abre [http://localhost:3000](http://localhost:3000).
 
-## 🧠 How It Works
+### Variables de entorno
 
-1. User enters a topic or business idea
-2. The application sends the prompt to the Grok API
-3. AI generates optimized social media content
-4. Users can copy and reuse the generated post
+| Variable | Obligatoria | Descripción |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Sí | API key de Groq. Solo se lee en el servidor. |
+| `GROQ_MODEL` | No | Modelo a usar. Por defecto `llama-3.3-70b-versatile`. |
+| `RATE_LIMIT_PER_MINUTE` | No | Generaciones permitidas por IP y por minuto. Por defecto `10`. |
 
----
+### Scripts
 
-## 📌 Future Improvements
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm start` | Sirve el build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Chequeo de tipos con TypeScript |
 
-- AI image generation
-- Carousel post generation
-- Multi-language support
-- Saved post history
-- Export to PDF
-- Platform-specific templates
+## Estructura
 
----
+```
+src/
+├── app/
+│   ├── api/generate-post/route.ts   # Endpoint: límite, validación y errores
+│   ├── about/page.tsx
+│   ├── layout.tsx                   # Tema, fuente, metadatos
+│   └── page.tsx
+├── features/
+│   ├── landing/                     # Hero y "Cómo funciona"
+│   └── post-generator/
+│       ├── components/              # Formulario, vista previa, historial
+│       ├── hooks/                   # useGeneratePost, usePostHistory
+│       ├── constants.ts             # Plataformas, tonos y extensiones
+│       └── schema.ts                # Esquemas Zod y tipos compartidos
+├── lib/
+│   ├── ai/                          # Cliente de Groq, prompts y parseo
+│   ├── env.ts                       # Variables de entorno validadas
+│   └── rateLimit.ts
+├── components/layout/               # Navbar, Footer, selector de tema
+└── theme/                           # Tema MUI claro y oscuro
+```
 
-## 👨‍💻 Author
+## Despliegue
 
-Developed by Mauricio Lores
+Funciona en cualquier plataforma que ejecute Next.js (por ejemplo Vercel): define `GROQ_API_KEY` en las variables de entorno del proyecto.
 
----
+El límite de pedidos se guarda en memoria, por lo que en entornos serverless cada instancia lleva su propia cuenta. Para un límite global estricto conviene un almacenamiento compartido como Redis.
 
-## 📄 License
+## Licencia
 
-This project is licensed under the MIT License.
+[MIT](LICENSE) © Mauricio Lores · [codewithmauricio.tech](https://codewithmauricio.tech)

@@ -1,36 +1,30 @@
-'use client';
-
-import { Box, Container, Typography, Stack } from '@mui/material';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Link from '@mui/material/Link';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { SITE } from '@/config/site';
 
 export default function Footer() {
   return (
-    <Box
-      component="footer"
-      sx={{
-        py: 4,
-        px: 2,
-        mt: 'auto',
-        bgcolor: 'background.paper',
-        borderTop: '1px solid',
-        borderColor: 'rgba(65, 90, 119, 0.2)',
-      }}
-    >
+    <Box component="footer" sx={{ py: 4, mt: 8, borderTop: 1, borderColor: 'divider' }}>
       <Container maxWidth="lg">
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          spacing={2}
-          sx={{ alignItems: "center", justifyContent: "space-between" }}
+          spacing={1.5}
+          sx={{ alignItems: 'center', justifyContent: 'space-between', textAlign: { xs: 'center', sm: 'left' } }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <AutoAwesomeIcon sx={{ color: 'primary.main', fontSize: 20 }} />
-            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-              Built with React + Grok API
-            </Typography>
-          </Box>
-
           <Typography variant="body2" color="text.secondary">
-            &copy; 2026 MauroDev. All rights reserved
+            Hecho con Next.js, Material UI y Groq (Llama 3.3) ·{' '}
+            <Link href={SITE.repositoryUrl} target="_blank" rel="noopener noreferrer">
+              Código en GitHub
+            </Link>
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            © {new Date().getFullYear()}{' '}
+            <Link href={SITE.author.portfolioUrl} target="_blank" rel="noopener noreferrer">
+              {SITE.author.name}
+            </Link>
           </Typography>
         </Stack>
       </Container>

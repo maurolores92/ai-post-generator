@@ -1,144 +1,86 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  IconButton,
-  Box,
-  Drawer,
-  List,
-  ListItem,
-  ListItemText,
-  ListItemButton,
-  Container,
-} from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import { useState } from 'react';
 import Link from 'next/link';
-
-const navItems = [
-  { label: 'Features', href: '/#features' },
-  { label: 'GitHub', href: 'https://github.com/maurolores92', external: true },
-  { label: 'About', href: '/about' }
-];
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
+import Drawer from '@mui/material/Drawer';
+import IconButton from '@mui/material/IconButton';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import { NAV_LINKS, SITE } from '@/config/site';
+import BrandMark from './BrandMark';
+import ColorModeToggle from './ColorModeToggle';
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const handleDrawerToggle = () => {
-    setMobileOpen((prevState) => !prevState);
-  };
-
-  const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <Typography variant="h6" sx={{ my: 2, fontWeight: 'bold', color: 'primary.main' }}>
-        AI Post Gen
-      </Typography>
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item.label} disablePadding>
-            <ListItemButton 
-              component={item.external ? 'a' : Link}
-              href={item.href}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noopener noreferrer' : undefined}
-              sx={{ textAlign: 'center' }}
-              onClick={handleDrawerToggle}
-            >
-              <ListItemText primary={item.label} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const closeDrawer = () => setIsDrawerOpen(false);
 
   return (
     <AppBar
       position="sticky"
       elevation={0}
-      sx={{
-        bgcolor: 'rgba(13, 27, 42, 0.85)', // richBlack with opacity
+      color="transparent"
+      sx={(theme) => ({
         backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid',
-        borderColor: 'rgba(65, 90, 119, 0.2)', // yinmnBlue with opacity
-      }}
+        backgroundColor: `rgba(${theme.vars.palette.background.defaultChannel} / 0.8)`,
+        borderBottom: `1px solid ${theme.vars.palette.divider}`,
+      })}
     >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
-          {/* Logo Area */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <AutoAwesomeIcon sx={{ color: 'primary.main' }} />
-            <Typography
-              variant="h6"
-              component={Link}
-              href="/"
-              sx={{ 
-                fontWeight: 'bold', 
-                display: { xs: 'none', sm: 'block' },
-                textDecoration: 'none',
-                color: 'inherit'
-              }}
-            >
-              AI Social Post
+        <Toolbar disableGutters sx={{ gap: 1 }}>
+          <Box component={Link} href="/" sx={{ display: 'flex', alignItems: 'center', gap: 1.25, color: 'inherit', textDecoration: 'none', mr: 'auto' }}>
+            <BrandMark />
+            <Typography component="span" sx={{ fontWeight: 800, fontSize: '1.05rem' }}>
+              {SITE.name}
             </Typography>
           </Box>
 
-          {/* Desktop Nav */}
-          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-            {navItems.map((item) => (
-              <Button
-                key={item.label}
-                component={item.external ? 'a' : Link}
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                sx={{
-                  color: 'text.primary',
-                  ml: 2,
-                  fontWeight: 600,
-                  transition: 'all 0.3s ease',
-                  '&:hover': {
-                    color: 'primary.light',
-                    transform: 'translateY(-2px)',
-                    bgcolor: 'transparent',
-                  },
-                }}
-              >
-                {item.label}
+          <Box component="nav" aria-label="Principal" sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5 }}>
+            {NAV_LINKS.map((link) => (
+              <Button key={link.href} component={Link} href={link.href} color="inherit">
+                {link.label}
               </Button>
             ))}
           </Box>
 
-          {/* Mobile Nav Icon */}
           <IconButton
+            component="a"
+            href={SITE.repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver el código en GitHub"
             color="inherit"
-            aria-label="open drawer"
-            edge="end"
-            onClick={handleDrawerToggle}
-            sx={{ display: { sm: 'none' } }}
           >
-            <MenuIcon />
+            <GitHubIcon />
+          </IconButton>
+          <ColorModeToggle />
+          <IconButton
+            aria-label="Abrir menú"
+            onClick={() => setIsDrawerOpen(true)}
+            color="inherit"
+            sx={{ display: { md: 'none' } }}
+          >
+            <MenuRoundedIcon />
           </IconButton>
         </Toolbar>
       </Container>
-      <Drawer
-        variant="temporary"
-        anchor="right"
-        open={mobileOpen}
-        onClose={handleDrawerToggle}
-        ModalProps={{
-          keepMounted: true, // Better open performance on mobile.
-        }}
-        sx={{
-          display: { xs: 'block', sm: 'none' },
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 240, bgcolor: 'background.paper' },
-        }}
-      >
-        {drawer}
+
+      <Drawer anchor="right" open={isDrawerOpen} onClose={closeDrawer}>
+        <List component="nav" aria-label="Principal" sx={{ width: 240, pt: 2 }}>
+          {NAV_LINKS.map((link) => (
+            <ListItemButton key={link.href} component={Link} href={link.href} onClick={closeDrawer}>
+              <ListItemText primary={link.label} />
+            </ListItemButton>
+          ))}
+        </List>
       </Drawer>
     </AppBar>
   );

@@ -1,15 +1,15 @@
 'use client';
 
-import React from 'react';
-import { ThemeProvider as MUIThemeProvider } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+import { ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from './theme';
 
-export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+export default function ThemeProvider({ children }: { children: ReactNode }) {
   return (
-    <MUIThemeProvider theme={theme}>
-      <CssBaseline />
+    <MuiThemeProvider theme={theme} defaultMode="dark">
+      <CssBaseline enableColorScheme />
       {children}
-    </MUIThemeProvider>
+    </MuiThemeProvider>
   );
 }
