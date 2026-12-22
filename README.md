@@ -24,7 +24,7 @@ Es un proyecto de muestra open source: una app Next.js que llama a un modelo de 
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Route Handlers) + React 19 |
 | UI | [Material UI 9](https://mui.com) + Emotion, variables CSS para los temas |
 | Formularios | React Hook Form + Zod (el mismo esquema valida en cliente y servidor) |
-| IA | [Groq](https://groq.com) con `llama-3.3-70b-versatile` (API compatible con OpenAI) |
+| IA | [Groq](https://groq.com) con `openai/gpt-oss-120b` (API compatible con OpenAI) |
 | Lenguaje | TypeScript estricto, ESLint |
 
 ## Cómo funciona
@@ -60,7 +60,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 | Variable | Obligatoria | Descripción |
 | --- | --- | --- |
 | `GROQ_API_KEY` | Sí | API key de Groq. Solo se lee en el servidor. |
-| `GROQ_MODEL` | No | Modelo a usar. Por defecto `llama-3.3-70b-versatile`. |
+| `GROQ_MODEL` | No | Modelo a usar. Por defecto `openai/gpt-oss-120b`. |
 | `RATE_LIMIT_PER_MINUTE` | No | Generaciones permitidas por IP y por minuto. Por defecto `10`. |
 
 ### Scripts
