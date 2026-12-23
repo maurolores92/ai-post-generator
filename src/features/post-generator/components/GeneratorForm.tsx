@@ -103,10 +103,10 @@ export default function GeneratorForm({ onSubmit, isLoading, error, onDismissErr
                 value={field.value}
                 onChange={(_, value: GeneratePostInput['platform'] | null) => value && field.onChange(value)}
                 aria-label="Plataforma"
-                sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
+                sx={{ flexWrap: { xs: 'wrap', sm: 'nowrap', md: 'wrap', lg: 'nowrap' } }}
               >
                 {PLATFORM_IDS.map((platform) => (
-                  <ToggleButton key={platform} value={platform} sx={{ gap: 1, flex: { xs: '1 1 45%', sm: 1 } }}>
+                  <ToggleButton key={platform} value={platform} sx={{ gap: 1, flex: { xs: '1 1 45%', sm: 1, md: '1 1 45%', lg: 1 } }}>
                     <PlatformIcon platform={platform} fontSize="small" />
                     {PLATFORMS[platform].label}
                   </ToggleButton>

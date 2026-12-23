@@ -4,6 +4,8 @@ Generador de posts para redes sociales con IA. Describes una idea, eliges la pla
 
 Es un proyecto de muestra open source: una app Next.js que llama a un modelo de lenguaje **desde el servidor**, valida entradas y salidas con Zod y presenta el resultado listo para publicar.
 
+**[Ver la demo](https://ai-post-generator-zeta.vercel.app)**
+
 ![Captura de AI Post Generator](docs/screenshot.png)
 
 ## Funcionalidades
