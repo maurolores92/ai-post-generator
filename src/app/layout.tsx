@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} · Posts para redes sociales con IA`, template: `%s · ${SITE.name}` },
   description: SITE.description,
   authors: [{ name: SITE.author.name, url: SITE.author.portfolioUrl }],
-  keywords: ['IA', 'generador de posts', 'LinkedIn', 'Instagram', 'Groq', 'Llama', 'Next.js'],
+  keywords: ['IA', 'generador de posts', 'LinkedIn', 'Instagram', 'Groq', 'Next.js'],
   openGraph: {
     title: SITE.name,
     description: SITE.description,

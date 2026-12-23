@@ -15,7 +15,7 @@ export default function Footer() {
           sx={{ alignItems: 'center', justifyContent: 'space-between', textAlign: { xs: 'center', sm: 'left' } }}
         >
           <Typography variant="body2" color="text.secondary">
-            Hecho con Next.js, Material UI y Groq (Llama 3.3) ·{' '}
+            Hecho con Next.js, Material UI y Groq (GPT-OSS 120B) ·{' '}
             <Link href={SITE.repositoryUrl} target="_blank" rel="noopener noreferrer">
               Código en GitHub
             </Link>
