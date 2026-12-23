@@ -14,7 +14,7 @@ const STEPS = [
   {
     icon: AutoAwesomeRoundedIcon,
     title: 'La IA lo redacta',
-    text: 'Llama 3.3 escribe un post respetando las reglas y el límite de cada red.',
+    text: 'La IA escribe un post respetando las reglas y el límite de cada red.',
   },
   { icon: SendRoundedIcon, title: 'Publica', text: 'Copia o descarga el texto. Tus últimos posts quedan en el historial.' },
 ];

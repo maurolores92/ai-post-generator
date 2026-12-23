@@ -34,7 +34,7 @@ export default function HeroSection() {
       <Container maxWidth="md" sx={{ position: 'relative' }}>
         <Chip
           icon={<BoltRoundedIcon />}
-          label="Impulsado por Llama 3.3 en Groq"
+          label="Impulsado por GPT-OSS 120B en Groq"
           color="primary"
           variant="outlined"
           sx={{ mb: 3, fontWeight: 600 }}

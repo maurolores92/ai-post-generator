@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { AppError } from './errors';
 
 const DEFAULT_MODEL = 'openai/gpt-oss-120b';
-const DEFAULT_RATE_LIMIT = 10;
+const DEFAULT_RATE_LIMIT = 5;
 
 const serverEnvSchema = z.object({
   GROQ_API_KEY: z.string().min(1),
