@@ -27,9 +27,12 @@ export const generatePostInputSchema = z.object({
 
 export type GeneratePostInput = z.infer<typeof generatePostInputSchema>;
 
+/** Social networks show Markdown literally, so bold markers are removed if the model adds them. */
+const removeBoldMarkers = (text: string) => text.replace(/\*\*(.+?)\*\*/g, '$1');
+
 /** Shape the model must answer with (JSON mode). */
 export const generatedPostSchema = z.object({
-  content: z.string().trim().min(1),
+  content: z.string().trim().min(1).transform(removeBoldMarkers),
   hashtags: z.array(z.string()).default([]),
 });
 
