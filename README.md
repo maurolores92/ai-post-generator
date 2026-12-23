@@ -4,8 +4,7 @@ Generador de posts para redes sociales con IA. Describes una idea, eliges la pla
 
 Es un proyecto de muestra open source: una app Next.js que llama a un modelo de lenguaje **desde el servidor**, valida entradas y salidas con Zod y presenta el resultado listo para publicar.
 
-<!-- Captura: agrega aquí una imagen en docs/screenshot.png -->
-<!-- ![Captura de AI Post Generator](docs/screenshot.png) -->
+![Captura de AI Post Generator](docs/screenshot.png)
 
 ## Funcionalidades
 
@@ -61,7 +60,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 | --- | --- | --- |
 | `GROQ_API_KEY` | Sí | API key de Groq. Solo se lee en el servidor. |
 | `GROQ_MODEL` | No | Modelo a usar. Por defecto `openai/gpt-oss-120b`. |
-| `RATE_LIMIT_PER_MINUTE` | No | Generaciones permitidas por IP y por minuto. Por defecto `10`. |
+| `RATE_LIMIT_PER_MINUTE` | No | Generaciones permitidas por IP y por minuto. Por defecto `5`. |
 
 ### Scripts
 
